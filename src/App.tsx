@@ -108,7 +108,21 @@ const skillLevels: Record<string, number> = {
   'Memory Profiling & Optimisation': 72,
 };
 
-const projects = [
+const projects: { title: string; desc: string; tags: string[]; color: string; link?: { href: string; label: string } }[] = [
+  {
+    title: 'Field Map: Field Boundaries by Click (side project)',
+    desc: 'Pick a point on the map and a season: a GPU runner finds field polygons in a 10 km cell from cloud-free Sentinel-2 images. React + MapLibre, Hono on Cloudflare Workers, Neon Postgres + PostGIS, Dockerized GPU runner. Demo mode shows ready examples for the US, Brazil and Russia (UI in Russian).',
+    tags: ['Sentinel-2', 'PostGIS', 'Cloudflare Workers'],
+    color: 'teal',
+    link: { href: 'https://app.field-map.workers.dev/demo', label: 'Live demo' },
+  },
+  {
+    title: 'Anti-Scope Creep: LLM Contract Review',
+    desc: 'An LLM flags risky clauses in freelance contracts, suggests edits and drafts an email to the client. Eval on 52 held-out contracts: recall 0.85, precision 0.65-0.74. FastAPI, React, Neon Postgres, Cloudflare Workers, CI/CD with manual approval for production, Grafana monitoring.',
+    tags: ['LLM', 'Evaluation', 'FastAPI'],
+    color: 'blue',
+    link: { href: 'https://anti-scope-creep.vadimvlasov.workers.dev/', label: 'Live demo' },
+  },
   {
     title: 'Field-Boundary Segmentation (ResUNet-A)',
     desc: 'Fine-tuned for Brazil (MCC 0.81 → 0.89) and Argentina (MCC 0.87). 16.9 GB of auto-collected Sentinel-2 data, 5-fold CV, AdamW, multi-head output (extent / boundary / distance maps).',
@@ -766,6 +780,16 @@ function ProjectGrid() {
                 </span>
               ))}
             </div>
+            {p.link && (
+              <a
+                href={p.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-4 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline ${c.text}`}
+              >
+                {p.link.label} ↗
+              </a>
+            )}
           </div>
         );
       })}
